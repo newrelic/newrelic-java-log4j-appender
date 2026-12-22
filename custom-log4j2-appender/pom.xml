@@ -6,7 +6,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.newrelic.labs</groupId>
     <artifactId>custom-log4j2-appender</artifactId>
-    <version>1.1.14</version>
+    <version>1.1.15</version>
     <packaging>jar</packaging>
     <name>Custom Log4j2 Appender</name>
     <description>A custom Log4j2 appender for New Relic.</description>
@@ -17,8 +17,8 @@
         <maven.compiler.target>8</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <okhttp.version>4.9.3</okhttp.version>
-        <jackson.version>2.13.1</jackson.version>
-        <log4j.version>2.14.1</log4j.version>
+        <jackson.version>2.18.11</jackson.version>
+        <log4j.version>2.25.5</log4j.version>
         <junit.version>5.10.2</junit.version>
     </properties>
 

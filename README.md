@@ -28,7 +28,7 @@ Add the library to your project using Maven Central:
 <dependency>
     <groupId>com.newrelic.labs</groupId>
     <artifactId>custom-log4j2-appender</artifactId>
-    <version>1.1.14</version>
+    <version>1.1.15</version>
 </dependency>
 ```
 
@@ -38,7 +38,7 @@ Or, if using a locally built JAR file:
 <dependency>
     <groupId>com.newrelic.labs</groupId>
     <artifactId>custom-log4j2-appender</artifactId>
-    <version>1.1.14</version>
+    <version>1.1.15</version>
     <scope>system</scope>
     <systemPath>${project.basedir}/src/main/resources/custom-log4j2-appender.jar</systemPath>
 </dependency>
@@ -279,6 +279,26 @@ Custom fields provide a way to include additional custom data in your logs. They
 
 ## Configuring Custom Fields as Subfields of Custom Fields [v1.0.3+]
 Starting from version 1.0.3, a new configuration parameter `mergeCustomFields` has been added. By default, all custom fields will be available as subfields under the `custom` field (e.g., `custom.field1`, `custom.field2`). If `mergeCustomFields` is set to `true`, custom fields will be available as main attributes (e.g., `field1`, `field2`).
+
+## Linking Logs to an APM Service (`service.name`)
+The appender does not send `service.name` by default. Without it, logs reach New Relic Logs but are not linked to your APM service. If you set `service.name` through `customFields`, the logs also appear under the **Logs** tab of that service in New Relic.
+
+1. Make the exact APM service name available as a property. The name is case-sensitive and must match your APM entity. For example, in Mule Runtime Manager, go to **Settings > Properties** and add `newrelic.applicationName`.
+2. Set `service.name` in `customFields` in `log4j2.xml`, and set `mergeCustomFields="true"`:
+
+```xml
+<NewRelicBatchingAppender name="NewRelicAppender"
+                          apiKey="YOUR_API_KEY"
+                          apiUrl="https://log-api.newrelic.com/log/v1"
+                          customFields="service.name=${sys:newrelic.applicationName}"
+                          mergeCustomFields="true">
+    <PatternLayout pattern="[%d{MM-dd HH:mm:ss}] %-5p %c{1} [%t]: %m%n"/>
+</NewRelicBatchingAppender>
+```
+
+- You can use your own property name in place of `newrelic.applicationName`.
+- `mergeCustomFields="true"` is required. Without it, the field is nested as `custom.service.name`, and New Relic does not use it to link the logs.
+- To add other custom fields, separate them with commas, for example `customFields="service.name=${sys:newrelic.applicationName},environment=production"`.
 
 ## Configuring queueCapacity and connPoolSize [v1.0.6+]
 Starting from version 1.0.6, the queueCapacity and connPoolSize parameters are exposed to allow for fine-tuning of the appender's performance, especially under high load conditions. These parameters help manage the flow of log data and the efficiency of network connections.
